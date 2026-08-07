@@ -1,20 +1,13 @@
 defmodule Kepler.Application do
-  # See https://hexdocs.pm/elixir/Application.html
-  # for more information on OTP Applications
   @moduledoc false
+  # Kepler is a library, but it needs long-running processes to watch condition
+  # state and deliver webhooks, so it starts its own supervision tree when the
+  # host application boots. Adding the dependency is all it takes.
 
   use Application
 
-  @impl true
+  @impl Application
   def start(_type, _args) do
-    children = [
-      # Starts a worker by calling: Kepler.Worker.start_link(arg)
-      # {Kepler.Worker, arg}
-    ]
-
-    # See https://hexdocs.pm/elixir/Supervisor.html
-    # for other strategies and supported options
-    opts = [strategy: :one_for_one, name: Kepler.Supervisor]
-    Supervisor.start_link(children, opts)
+    Kepler.Supervisor.start_link()
   end
 end
