@@ -25,7 +25,10 @@ defmodule Kepler.MixProject do
       source_url: @source_url,
       dialyzer: [
         plt_file: {:no_warn, "priv/plts/dialyzer.plt"},
-        plt_add_apps: [:ex_unit, :mix, :inets, :ssl]
+        # Every OTP app Kepler calls into directly. `plt_add_apps` does not
+        # resolve transitive dependencies, so :public_key has to be named even
+        # though :ssl implies it — Kepler.Transport.Httpc calls it itself.
+        plt_add_apps: [:ex_unit, :mix, :inets, :ssl, :public_key, :crypto]
       ],
       usage_rules: [file: "AGENTS.md", usage_rules: :all]
     ]
