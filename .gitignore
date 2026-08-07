@@ -26,6 +26,9 @@ erl_crash.dump
 /.elixir-tools/
 .DS_Store
 
+# Dialyzer PLTs
+/priv/plts/
+
 # Phoenix / asset pipeline (harmless for non-Phoenix projects)
 /assets/node_modules/
 /priv/static/assets/
